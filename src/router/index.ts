@@ -3,6 +3,7 @@ import SttRoutes from '@/stt_test/router/sttRoutes'
 
 const routes: Array<RouteRecordRaw> = [
   { path: '/', redirect: '/audio'},
+  ...SttRoutes
 ]
 
 const router = createRouter({
