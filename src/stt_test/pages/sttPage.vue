@@ -33,7 +33,7 @@
             </div>
           </div>
 
-          <!-- <div class="checkbox-wrapper">
+          <div class="checkbox-wrapper">
             <input
               type="checkbox"
               id="enable-translation-checkbox"
@@ -41,7 +41,7 @@
               :disabled="isLoading"
             />
             <label for="enable-translation-checkbox">한국어 번역 및 음성 안내</label>
-          </div> -->
+          </div>
 
           <button @click="processAudio" :disabled="!selectedFile || isLoading" class="action-button">
             <span v-if="isLoading">처리 중...</span>
@@ -63,8 +63,17 @@
           </div>
 
           <div v-if="result && !isLoading && !error" class="result-display-section">
+            
             <div class="result-group">
-              <label>안내 내용 (원본 언어)</label>
+              <label>인식된 질문</label>
+              <pre>{{ result.original_query }}</pre>
+
+              <div v-if="enableTranslation && result.language_code !== 'ko'">
+                <pre class="korean-translation-box">{{ result.korean_query }}</pre>
+              </div>
+            </div>
+            <div class="result-group">
+              <label>안내 내용</label>
               <pre>{{ result.original_language_answer }}</pre>
               <audio v-if="result.original_language_answer_audio_base64" controls :src="audioPlayerSrc"></audio>
             </div>
@@ -76,7 +85,7 @@
               <div class="coming-soon-notice">
                 🔊 한국어 음성 안내는 추후 업데이트될 예정입니다.
               </div>
-              </div>
+            </div>
           </div>
             
           <div v-if="!result && !isLoading && !error" class="output-placeholder">
@@ -96,7 +105,7 @@ const store = useStore();
 const selectedFile = ref<File | null>(null);
 const isLoading = ref(false);
 const error = ref<string | null>(null);
-const enableTranslation = ref(true); 
+const enableTranslation = ref(false); 
 
 const result = computed(() => store.state.sttModule.SttTranscription);
 const availableModels = computed(() => store.state.sttModule.availableModels);
@@ -342,7 +351,7 @@ h2 {
 }
 
 .action-button {
-  background-color: var(--primary-color);
+  background-color: #e66f00;
   color: white;
   border: none;
   padding: 0.75rem 1rem;
@@ -359,7 +368,6 @@ h2 {
 }
 
 .action-button:disabled {
-  background-color: #d1d5db;
   cursor: not-allowed;
 }
 
@@ -429,5 +437,19 @@ h2 {
   border: 1px solid var(--error-border);
   padding: 1rem;
   border-radius: var(--radius);
+}
+.korean-translation-box {
+  margin-top: 0.5rem;
+  background-color: #f0f9ff !important; /* 밝은 파란색 배경 */
+  border: 1px solid #bae6fd !important; /* 파란색 계열 테두리 */
+  color: #0c4a6e !important; /* 어두운 파란색 글씨 */
+}
+.korean-translation-box::before {
+  content: '한국어 번역';
+  display: block;
+  font-size: 0.75rem;
+  font-weight: bold;
+  color: #0369a1;
+  margin-bottom: 0.25rem;
 }
 </style>

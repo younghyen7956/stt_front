@@ -22,7 +22,7 @@ const mutations: SttMutations = {
   [SET_AVAILABLE_MODELS](state, models) {
     state.availableModels = models;
     if (models.length > 1) {
-      state.selectedModel = models[1];
+      state.selectedModel = models[0];
     } else if (models.length === 1) {
       state.selectedModel = models[0];
     }
