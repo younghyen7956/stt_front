@@ -82,9 +82,8 @@
               <label>안내 내용 (한국어)</label>
               <pre>{{ result.korean_answer }}</pre>
               
-              <div class="coming-soon-notice">
-                🔊 한국어 음성 안내는 추후 업데이트될 예정입니다.
-              </div>
+              <!-- [수정됨] "Coming soon" div를 실제 audio 태그로 변경 -->
+              <audio v-if="result.korean_answer_audio_base64" controls :src="koreanAudioPlayerSrc"></audio>
             </div>
           </div>
             
@@ -453,3 +452,4 @@ h2 {
   margin-bottom: 0.25rem;
 }
 </style>
+
